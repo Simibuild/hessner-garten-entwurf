@@ -60,8 +60,8 @@ tailwind.config = { theme: { extend: {
   @keyframes hdrIn { from { opacity: 0; transform: translateY(-8px) } to { opacity: 1; transform: none } }
   #header.scrolled { box-shadow: 0 6px 24px rgba(31,31,31,.08); background: rgba(255,255,255,.96); }
   /* Scroll-Kamerafahrt */
-  #ablauf { height: 900vh; }
-  @media (max-width: 767px) { #ablauf { height: 650vh; } }
+  #ablauf { height: 540vh; }
+  @media (max-width: 767px) { #ablauf { height: 400vh; } }
   .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #1f1f1f; }
   #scene, #scenePoster { position: absolute; inset: 0; width: 100%; height: 100%; }
   #scenePoster { object-fit: cover; }
@@ -115,7 +115,8 @@ tailwind.config = { theme: { extend: {
       <a href="#rasenpflege" class="hover:text-brand">Rasenpflege</a>
       <a href="#heckenschnitt" class="hover:text-brand">Heckenschnitt</a>
       <a href="#mulcharbeiten" class="hover:text-brand">Mulcharbeiten</a>
-      <a href="#weitere" class="hover:text-brand">Zaun & Erdarbeiten</a>
+      <a href="#zaunbau" class="hover:text-brand">Zaunbau</a>
+      <a href="#weitere" class="hover:text-brand">Erdarbeiten &amp; mehr</a>
     </nav>
     <div class="flex items-center gap-2">
       <a href="tel:+491751935669" class="hidden sm:inline-flex whitespace-nowrap items-center gap-2 px-4 py-2.5 rounded-full border border-brand/30 text-brand font-semibold text-sm hover:bg-mist">
@@ -133,7 +134,8 @@ tailwind.config = { theme: { extend: {
       <a href="#rasenpflege">Rasenpflege</a>
       <a href="#heckenschnitt">Heckenschnitt</a>
       <a href="#mulcharbeiten">Mulcharbeiten</a>
-      <a href="#weitere">Zaun & Erdarbeiten</a>
+      <a href="#zaunbau">Zaunbau</a>
+      <a href="#weitere">Erdarbeiten &amp; mehr</a>
       <a href="tel:+491751935669" class="text-brand font-semibold">Anrufen: 0175 1935669</a>
     </nav>
   </div>
@@ -173,9 +175,9 @@ tailwind.config = { theme: { extend: {
 </section>
 
 <!-- Scroll-Kamerafahrt -->
-<section id="ablauf" class="relative bg-ink" aria-label="Kamerafahrt durch einen Garten: Rasen mähen, Hecke schneiden, Stubben fräsen, Mulchen">
+<section id="ablauf" class="relative bg-ink" aria-label="Kamerafahrt durch einen Garten: Rasen mähen und Hecke schneiden">
   <div class="stage">
-    <canvas id="scene" role="img" aria-label="Realistische Kamerafahrt: Rasenmäher mäht, Gärtner schneidet die Hecke, Stubbenfräse entfernt einen Baumstumpf, Mulchraupe wartet an der Brombeerecke"></canvas>
+    <canvas id="scene" role="img" aria-label="Realistische Kamerafahrt: Aufsitzmäher mäht hohes Gras, danach schneidet ein Gärtner die Hecke"></canvas>
     <img id="scenePoster" src="bilder/scroll/d/000.webp" alt="" aria-hidden="true">
     <div class="shade"></div>
     <div id="steps">
@@ -186,25 +188,15 @@ tailwind.config = { theme: { extend: {
       </article>
       <article class="step">
         <h2>HECKENSCHNITT</h2>
-        <p>Rückschnitt und Formschnitt, gerade, rund oder trapezförmig.</p>
-        <button class="topic-link cta" data-topic="Hecken, Rodung & Fräsen">Heckenschnitt anfragen</button>
-      </article>
-      <article class="step">
-        <h2>STUBBEN FRÄSEN</h2>
-        <p>Baumstubben und Wurzelstöcke sauber entfernt, ohne Aufgraben.</p>
-        <button class="topic-link cta" data-topic="Hecken, Rodung & Fräsen">Fräsarbeiten anfragen</button>
-      </article>
-      <article class="step">
-        <h2>MULCHARBEITEN</h2>
-        <p>Mit der ferngesteuerten Mulchraupe auch dort, wo kein Gerät hinkommt. Dazu Erd- und Baggerarbeiten, Zaunbau und Gartenbau aus einer Hand.</p>
+        <p>Rückschnitt und Formschnitt, gerade, rund oder trapezförmig. Dazu Rodung, Fräsarbeiten, Mulchen, Zaunbau und mehr aus einer Hand.</p>
         <div class="flex flex-wrap gap-3">
-          <button class="topic-link cta" data-topic="Mulcharbeiten">Mulchen anfragen</button>
+          <button class="topic-link cta" data-topic="Hecken, Rodung & Fräsen">Heckenschnitt anfragen</button>
           <a href="#leistungen" class="cta cta-ghost">Alle Leistungen</a>
         </div>
       </article>
     </div>
     <div class="hint" id="hint">Weiter scrollen ↓</div>
-    <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="dots" id="dots" aria-hidden="true"><i></i><i></i></div>
     <div class="bar"><div id="sceneBar"></div></div>
   </div>
 </section>
@@ -281,16 +273,31 @@ tailwind.config = { theme: { extend: {
       </div>
     </article>
 
+    <!-- Zaunbau -->
+    <article id="zaunbau" class="mt-20 grid md:grid-cols-2 gap-8 md:gap-14 items-center scroll-mt-28">
+      <div class="md:order-2 rv">
+        <button type="button" class="lb block w-full rounded-3xl overflow-hidden" data-src="bilder/zaunbau.jpg" data-alt="Zaunbau: Holzlamellen werden an Metallpfosten montiert">
+          <img src="bilder/zaunbau.jpg" alt="Zaunbau in Oberfranken: Holzlamellenzaun mit Metallpfosten wird montiert" class="w-full h-auto block">
+        </button>
+      </div>
+      <div class="md:order-1">
+        <h3 class="rv text-2xl md:text-3xl font-bold">Zaunbau und Außenanlagen</h3>
+        <p class="rv rv-d1 mt-4 text-ink/75 leading-relaxed">Neue Zaunanlagen und Sichtschutz für Haus, Garten und Gewerbefläche. Auf Wunsch bauen wir den alten Zaun ab und entsorgen ihn, bereiten die Fläche mit dem Bagger vor und bauen den neuen Zaun sauber auf, alles aus einer Hand.</p>
+        <ul class="rv rv-d2 mt-5 grid sm:grid-cols-2 gap-x-6 gap-y-2 text-[15px] text-ink/80">
+          <li class="flex gap-2"><span class="text-brand font-bold">✓</span>Neue Zaunanlagen</li>
+          <li class="flex gap-2"><span class="text-brand font-bold">✓</span>Sichtschutzelemente</li>
+          <li class="flex gap-2"><span class="text-brand font-bold">✓</span>Abbau und Entsorgung alter Zäune</li>
+          <li class="flex gap-2"><span class="text-brand font-bold">✓</span>Fläche und Fundamente vorbereiten</li>
+          <li class="flex gap-2"><span class="text-brand font-bold">✓</span>Aufbau von Außenanlagen</li>
+        </ul>
+        <button class="topic-link rv rv-d3 mt-7 inline-flex px-6 py-3 rounded-full bg-brand text-white font-semibold hover:bg-brandDark" data-topic="Zaun & Außenanlagen">Zaunbau anfragen</button>
+      </div>
+    </article>
+
     <!-- Weitere Leistungen -->
     <div id="weitere" class="mt-20 scroll-mt-28">
       <h3 class="rv text-2xl font-bold">Außerdem für Sie im Einsatz</h3>
-      <div class="mt-6 grid md:grid-cols-3 gap-5">
-        <div class="rv bg-white rounded-2xl p-6 border border-black/5">
-          <img src="bilder/icon-d.png" alt="Symbol Zaunbau" class="w-14 h-14">
-          <h4 class="mt-4 font-semibold text-lg">Zaun- und Außenanlagenbau</h4>
-          <p class="mt-2 text-sm text-ink/70 leading-relaxed">Neue Zaunanlagen, Sichtschutzelemente, Abbau und Entsorgung alter Zäune sowie Gestaltung und Aufbau von Außenanlagen.</p>
-          <button class="topic-link mt-4 text-sm font-semibold text-brand hover:underline" data-topic="Zaun & Außenanlagen">Zaunbau anfragen →</button>
-        </div>
+      <div class="mt-6 grid md:grid-cols-2 gap-5">
         <div class="rv rv-d1 bg-white rounded-2xl p-6 border border-black/5">
           <img src="bilder/icon-f.png" alt="Symbol Baggerarbeiten" class="w-14 h-14">
           <h4 class="mt-4 font-semibold text-lg">Erd- und Baggerarbeiten</h4>
@@ -579,13 +586,13 @@ form.addEventListener('submit', e => {
 /* ---------- Kamerafahrt (Bildfolge aus Higgsfield-Videos) ---------- */
 const $ = id => document.getElementById(id);
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-const FRAMES = 253;
+const FRAMES = 151;
 const DIR = 'bilder/scroll/' + (innerWidth < 768 ? 'm' : 'd') + '/';
 const canvas = $('scene'), ctx = canvas.getContext('2d'), imgs = new Array(FRAMES);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let shown = -1, want = 0;
 // Bildausschnitt auf schmalen Bildschirmen: wo steht die Arbeit im Bild (0 links, 1 rechts)
-const FOCUS = [[0, .38], [.18, .4], [.26, .22], [.5, .3], [.58, .55], [1, .5]];
+const FOCUS = [[0, .38], [.3, .4], [.44, .22], [.83, .3], [1, .4]];
 function focusAt(p) {
   for (let i = 1; i < FOCUS.length; i++) if (p <= FOCUS[i][0]) { const [p0, x0] = FOCUS[i - 1], [p1, x1] = FOCUS[i]; return x0 + (x1 - x0) * (p - p0) / (p1 - p0); }
   return .5;
@@ -619,7 +626,7 @@ function draw(i, fx = .5) {
 /* ---------- Scroll-Steuerung ---------- */
 const sec = $('ablauf'), steps = [...document.querySelectorAll('#steps .step')], dots = [...document.querySelectorAll('#dots i')];
 // Beginn jedes Abschnitts im Scroll-Fortschritt (Rasen, Hecke, Stubben, Mulchen)
-const STARTS = [0, .22, .56, .9];
+const STARTS = [0, .33];
 let cur = -1, ticking = false;
 function onScroll() {
   ticking = false;
